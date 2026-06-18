@@ -1,0 +1,26 @@
+# ============================================================
+# Oracle Free ARM automation config — TIMC TEMPLATE
+# ============================================================
+# Master Timc: rename / duplicate this file to
+#   /opt/oracle-tools/config/oracle-a1-stack.ini
+#   and fill the 3 placeholder fields BEFORE running the bot.
+# ============================================================
+
+[OCI]
+STACK_ID       = ocid1.ormstack.oc1..REPLACE_WITH_SAVE_AS_STACK_OCID
+COMPARTMENT_ID = (optional, leave empty if STACK_ID set)
+
+[Telegram]
+BOT_TOKEN=***:EXAMPLE_REPLACE_ME    (from @BotFather /newbot)
+CHAT_ID   = 000000000                (integer from @getmyid_bot /start)
+
+[Machine]
+type    = ARM
+shape   = VM.Standard.A1.Flex
+ocpus   = 2            # June 2026 limit (cut from 4)
+memory  = 12           # June 2026 limit (cut from 24)
+
+[Instance]
+SSH_PUBLIC_KEY  = /opt/oracle-tools/keys/oracle-arm-ed25519.pub
+BOOT_VOLUME_GB  = 50
+DISPLAY_NAME    = oracle-arm-1

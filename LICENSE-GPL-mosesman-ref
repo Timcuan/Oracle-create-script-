@@ -1,0 +1,9 @@
+This NOTICE file documents that `mosesman831/OCI-OcC-Fix`
+(released under GPL-3.0 by its original author) is referenced from this
+toolkit via Docker invocation only. No source code from mosesman831/OCI-OcC-Fix
+is vendored into this repository. The Docker invocation is treated as an
+aggregation, not a derivative work, so GPL-3.0 obligations do not propagate.
+
+Original project:    https://github.com/mosesman831/OCI-OcC-Fix
+Original license:    GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
+Original maintainer: mosesman831

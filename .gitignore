@@ -1,0 +1,46 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.cache/
+
+# Our prepare-time artifacts — never commit secrets
+keys/
+*.pem
+*.key
+.env
+.env.*
+
+# Real config (template only)
+lib/oracle-a1-stack.ini
+!lib/oracle-a1-stack.ini.template
+config/oracle-a1-stack.ini
+
+# Build artifacts
+build/
+dist/
+*.tar.gz
+*.zip
+
+# Virtualenvs
+venv*/
+.venv/
+
+# Logs
+logs/
+*.log
+
+# Instance artifacts from real Instagram/Oracle test runs
+oracle_automation_v2.log
+oci_occ.log
