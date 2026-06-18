@@ -7,6 +7,7 @@
 - **Status:** Production-ready (June 2026)
 - **Region:** `ap-singapore-1` recommended for Southeast Asia
 - **Cost:** `$0/month` — PAYG tier held but Always Free resources incur no charge
+- **Limit model:** Hours-budget (**1,500 OCPU-h + 9,000 GB-h / month**, equivalent to 2 OCPU / 12 GB 24/7)
 - **License:** MIT (this toolkit) + MIT (vendored jitendhull) | GPL-3.0 fallback via Docker
 - **Last verified:** 2026-06-18 against `rssnyder/oracle-cloud-free-tier-guide`
   (June 16, 2026 comments), `mosesman831/OCI-OcC-Fix`, `jitendhull/oracle-vps-script`,
@@ -87,7 +88,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full breakdown.
 When the bot reports success:
 
 - Permanent ARM VPS — `$0/month` within Free Tier limits
-- 2 OCPU / 12 GB RAM / 50 GB disk (June 2026 cut from 4/24)
+- **2 OCPU / 12 GB RAM / 50 GB disk** within hours-budget envelope
 - Public IP that survives reboots
 - Tailscale-ready so the box joins your existing tailnet
 - No payment processor drama — Oracle does instant `$93` refunds on
@@ -126,6 +127,26 @@ verification) because that part genuinely requires a human in the loop.
 | Docker (optional) | For mosesman via Docker — keeps MCP pollution off your host. Docker 29.5.3 verified. |
 
 ---
+
+## Can I get 4 OCPU / 24 GB?
+
+**Short answer: NO.** Oracle cut Always Free on 2026-06-15. See [`docs/RISK.md`](docs/RISK.md)
+for full audit; relevant quotes:
+
+> Oracle docs (2026-06-12): "All tenancies get the first **1,500 OCPU hours** and
+> **9,000 GB hours** per month for free for VM instances using the
+> VM.Standard.A1.Flex shape. For Always Free tenancies, this is equivalent to
+> **2 OCPUs and 12 GB of memory**."
+
+> Reddit r/oraclecloud (Upstairs-Bread-4545): "Free Tier Users will have their
+> instance(s) shut down and PAYG User will get charged if they dont change their shape!"
+
+Your realistic options for >2/12:
+
+1. **Burst pattern** — spin 4/24 (or 12/64) for short time, pay hourly
+   See [`docs/FALLBACKS.md`](docs/FALLBACKS.md) F7 for full recipe + cost formula
+2. **Hetzner CAX31 (16 GB ARM)** €17/month flat — predictable paid cost
+3. **Stay at 2/12 24/7** — $0/month, fits the budget envelope
 
 ## Repository layout
 

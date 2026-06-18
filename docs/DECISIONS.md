@@ -99,3 +99,36 @@ scenarios.
 
 **Tradeoff:** if Hetzner somehow disappears during the retry loop,
 the bot dies. Low risk on a paid Hetzner CX plan.
+
+## D8 — Hours-budget model replaces "total capacity" framing
+
+**Decision:** Document and use Oracle's official **hours-quota** framing
+(1500 OCPU-h + 9000 GB-h / month = 2/12 24/7 equivalent) instead of the
+older "4 OCPU / 24 GB total" framing common in 2024-era tutorials.
+
+**Why:** This is the **primary** truth as written in
+`https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm`,
+last updated 2026-06-12. Working backwards:
+
+```
+2 OCPU × 24 h × 30 d = 1,440 OCPU-h    → fits under 1,500 cap ✓
+4 OCPU × 24 h × 30 d = 2,880 OCPU-h    → exceeds 1,500 by 1,380 ✗
+```
+
+Reddit confirmation thread (Upstairs-Bread-4545, 5 days ago at time
+of writing) verified Oracle Support stated existing 4/24 instances
+must be **downscaled to 2/12** or face charges/shutdown.
+
+**What changes in our toolkit:**
+- `lib/oracle-a1-stack.ini.template` continues to set `ocpus=2, memory=12`
+  (correct under both framings — 2/12 is the universal answer)
+- `docs/RISK.md` adds explicit hours-budget table
+- `docs/FAQ.md` adds Q3 ("Can I upgrade to 4/24?") with explicit NO
+- `docs/FALLBACKS.md` adds F7 (burst pattern — paid hourly for >2/12)
+- `README.md` adds section "Can I get 4 OCPU / 24 GB?" with citations
+- `docs/SOURCES.md` adds Oracle docs as primary source
+
+**Why surface this now:** it was the **most-asked** question after
+the cut (per Reddit + Linuxiac reporting). Burying it inside
+edunavajas (2024-era) framing would set users up for $-surprise on
+PAYG tier.

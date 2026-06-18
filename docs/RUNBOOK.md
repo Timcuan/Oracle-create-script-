@@ -151,6 +151,16 @@ At Hetzner:
   sudo tailscale status       # Oracle ARM muncul
   ssh 100.x.x.x               # direct via tailnet
 
+
+### Step 8b — Capacity audit (June 2026 cut)
+- Always Free quota is **hours-budgeted**:
+  - 1,500 OCPU-hours / month  (equivalent to 2 OCPU 24/7 = 1,440 hours ✓)
+  - 9,000 GB-hours / month    (equivalent to 12 GB 24/7 = 8,640 hours ✓)
+- Monitor monthly: Console → Governance → Limits, Quotas and Usage
+- 4 OCPU / 24 GB 24/7 exceeds the envelope → **bill or shutdown**
+- Burst alt: spin 4/24 for hours/days, pay hourly, terminate promptly
+  See toolkit `docs/FALLBACKS.md` F7 for cost formula + provisioning recipe.
+
 ## Fallback chain
 If jitendhull got rate-limit hard:
   cd /opt/oracle-tools/scripts/mosesman-occ
